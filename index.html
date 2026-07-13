@@ -4,6 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>CyberTech Robotics — Engineering Excellence</title>
+<meta name="description" content="CyberTech Robotics delivers mechatronic engineering, robotic systems design, and industrial automation consulting, led by a PhD candidate in Mechanical Engineering." />
+<meta property="og:title" content="CyberTech Robotics — Engineering Excellence" />
+<meta property="og:description" content="Doctoral-level mechanical, robotics, and automation engineering consulting for industrial transformation." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://cybertechrobotics.ro/" />
+<meta property="og:image" content="https://cybertechrobotics.ro/Images/Robot_1.jpg" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23020C1B'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' font-weight='700' fill='%2300E5FF' text-anchor='middle'%3E//%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -107,6 +114,14 @@
   }
   .nav-links a { transition: color 0.2s; }
   .nav-links a:hover { color: var(--electric-cyan); }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--on-surface);
+    cursor: pointer;
+    padding: 8px;
+  }
 
   /* ============ Buttons ============ */
   .btn {
@@ -540,7 +555,20 @@
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .pf-cols { grid-template-columns: 1fr; gap: 36px; }
     .hero h1 { font-size: 40px; }
-    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 72px; left: 0; right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--deep-navy);
+      border-bottom: 1px solid var(--border-glass);
+      padding: 8px 24px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--border-glass); }
+    .nav-links a:last-child { border-bottom: none; }
     .skill-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
@@ -553,6 +581,56 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; scroll-behavior: auto !important; }
   }
+
+  /* ============ Footer info modal ============ */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(2, 12, 27, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    position: relative;
+    background: var(--surface-container);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    padding: 32px;
+    max-width: 440px;
+    width: 100%;
+  }
+  .modal-box h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    margin: 14px 0 12px;
+  }
+  .modal-box p {
+    color: var(--industrial-gray);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .modal-close {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    background: none;
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    color: var(--on-surface);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .modal-close:hover { border-color: var(--electric-cyan); color: var(--electric-cyan); }
 </style>
 </head>
 <body>
@@ -561,13 +639,16 @@
 <header>
   <div class="wrap nav">
     <div class="logo">// CYBERTECH<br><span>ROBOTICS</span></div>
-    <nav class="nav-links">
+    <nav class="nav-links" id="navLinks">
       <a href="#services">Services</a>
       <a href="#specialist">Expertise</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#contact">Contact</a>
     </nav>
     <a href="#contact" class="btn btn-primary btn-sm">Get Started →</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
   </div>
 </header>
 
@@ -584,7 +665,7 @@
       </div>
     </div>
     <div class="hero-visual">
-      <img src="Images/Robot_1.png" alt="Robotic arm">
+      <img src="Images/Robot_1.jpg" alt="Robotic arm">
     </div>
   </div>
 </section>
@@ -660,7 +741,6 @@
         <div class="skill"><div class="t">Industrial Robotics</div><div class="s">Kinematics &amp; Control</div></div>
         <div class="skill"><div class="t">Mechanical 3D Design</div><div class="s">CAD/CAM Optimization</div></div>
         <div class="skill"><div class="t">GMP Standards</div><div class="s">Pharma Compliance</div></div>
-        <div class="skill"><div class="t">....</div><div class="s">....</div></div>
       </div>
     </div>
   </div>
@@ -783,15 +863,91 @@
     <div class="footer-top">
       <div class="logo">// CYBERTECH<br><span>ROBOTICS</span></div>
       <div class="footer-links">
-        <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Service</a>
-        <a href="#">Technical Docs</a>
-        <a href="#">Research Access</a>
+        <a href="#" data-modal="privacy">Privacy Policy</a>
+        <a href="#" data-modal="terms">Terms of Service</a>
+        <a href="#" data-modal="docs">Technical Docs</a>
+        <a href="#" data-modal="research">Research Access</a>
       </div>
     </div>
     <div class="footer-bottom">© 2026 CyberTech Robotics &amp; Automation. All rights reserved. Engineered precision.</div>
   </div>
 </footer>
+
+<!-- ===== Footer info modal ===== -->
+<div class="modal-overlay" id="footerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+    <span class="tech-label muted" id="modalTag">// NOTICE</span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalBody"></p>
+  </div>
+</div>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Footer info modal
+  const footerModalData = {
+    privacy: {
+      title: 'Privacy Policy',
+      body: 'This page outlines how CyberTech Robotics would handle visitor data. A full policy is being drafted; no personal data beyond what you voluntarily submit is currently collected or processed by this site.'
+    },
+    terms: {
+      title: 'Terms of Service',
+      body: 'Formal terms governing the use of CyberTech Robotics services are being finalized. For questions about engagements or project terms in the meantime, please reach out directly via the contact section.'
+    },
+    docs: {
+      title: 'Technical Docs',
+      body: 'A technical documentation library covering past projects, methodologies, and engineering standards is planned for this section. Check back soon, or ask directly for specific project details.'
+    },
+    research: {
+      title: 'Research Access',
+      body: 'Academic research materials, publications, and collaboration requests related to ongoing PhD work will be made available here. This section is currently under preparation.'
+    }
+  };
+
+  const modal = document.getElementById('footerModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal(key) {
+    const data = footerModalData[key];
+    if (!data) return;
+    modalTitle.textContent = data.title;
+    modalBody.textContent = data.body;
+    modal.classList.add('open');
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+  }
+
+  document.querySelectorAll('.footer-links a[data-modal]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      openModal(a.dataset.modal);
+    });
+  });
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
 
 </body>
 </html>
