@@ -271,101 +271,6 @@
     line-height: 1.6;
   }
 
-  /* ============ Specialist ============ */
-  .specialist {
-    background: var(--surface);
-    border-top: 1px solid var(--border-glass);
-    border-bottom: 1px solid var(--border-glass);
-  }
-  .specialist-grid {
-    display: grid;
-    grid-template-columns: 0.85fr 1fr;
-    gap: 64px;
-    align-items: center;
-  }
-  .portrait {
-    position: relative;
-    border: 1px solid var(--border-glass);
-    border-radius: var(--radius);
-    overflow: hidden;
-    aspect-ratio: 3 / 3.4;
-    background: linear-gradient(160deg, #123, #061325);
-  }
-  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .portrait .badge {
-    position: absolute;
-    top: 14px; left: 14px;
-    background: rgba(2, 12, 27, 0.75);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--border-glass);
-    border-radius: var(--radius);
-    padding: 10px 12px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    line-height: 1.6;
-    color: var(--on-surface);
-    max-width: 210px;
-  }
-  .portrait .badge .head { color: var(--electric-cyan); display:block; margin-bottom: 4px; letter-spacing: 0.05em; }
-  .portrait .caption {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    padding: 18px 16px 14px;
-    background: linear-gradient(to top, rgba(2,12,27,0.92), transparent);
-  }
-  .portrait .caption .name {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 15px;
-  }
-  .portrait .caption .role {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--electric-cyan);
-    margin-top: 3px;
-  }
-  .specialist h2 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 30px;
-    letter-spacing: -0.02em;
-    margin: 14px 0 22px;
-    line-height: 1.25;
-  }
-  .specialist .bio {
-    color: var(--industrial-gray);
-    font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 32px;
-    max-width: 520px;
-  }
-  .specialist .bio em { color: var(--electric-cyan); font-style: normal; }
-  .skill-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    max-width: 560px;
-  }
-  .skill {
-    background: var(--surface-container);
-    border: 1px solid var(--border-glass);
-    border-radius: var(--radius);
-    padding: 16px;
-  }
-  .skill .t {
-    color: var(--electric-cyan);
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 13px;
-    line-height: 1.3;
-  }
-  .skill .s {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--industrial-gray);
-    margin-top: 6px;
-  }
-
   /* ============ Portfolio ============ */
   .pf-cols {
     display: grid;
@@ -551,7 +456,7 @@
   /* ============ Responsive ============ */
   @media (max-width: 960px) {
     .wrap { padding: 0 24px; }
-    .hero-grid, .specialist-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .pf-cols { grid-template-columns: 1fr; gap: 36px; }
     .hero h1 { font-size: 40px; }
@@ -569,11 +474,9 @@
     .nav-links.open { display: flex; }
     .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--border-glass); }
     .nav-links a:last-child { border-bottom: none; }
-    .skill-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
     .services-grid { grid-template-columns: 1fr; }
-    .skill-grid { grid-template-columns: 1fr; }
     .hero h1 { font-size: 32px; }
     .section-head h2, .contact h2 { font-size: 30px; }
   }
@@ -641,7 +544,6 @@
     <div class="logo">// CYBERTECH<br><span>ROBOTICS</span></div>
     <nav class="nav-links" id="navLinks">
       <a href="#services">Services</a>
-      <a href="#specialist">Expertise</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -710,37 +612,6 @@
         </div>
         <h3>Advanced Mechanical Engineering</h3>
         <p>CAD design, structural analysis, and dynamic simulation for complex mechanical components.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Specialist ===== -->
-<section class="specialist section" id="specialist">
-  <div class="wrap specialist-grid">
-    <div class="portrait">
-      <img src="Images/Profile.jpg" alt="Paul Ciudin">
-      <div class="badge">
-        <span class="head">ACADEMIC_CREDENTIALS</span>
-        &gt; PhD. Candidate (Mechanical Engineering)<br>
-        &gt; MSc. Robotics<br>
-        &gt; BSc. Mechanical Engineering
-      </div>
-      <div class="caption">
-        <div class="name">Paul Ciudin</div>
-        <div class="role">Robotics Engineer | PhD. Candidate</div>
-      </div>
-    </div>
-    <div>
-      <span class="tech-label">// The Specialist</span>
-      <h2>Bridging Academic Rigor &amp; Industrial Application</h2>
-      <p class="bio">Mechanical Design Engineer with 5 years of experience in the design of automation equipment for the pharmaceutical industry. Currently a <em>PhD Researcher</em> at the Technical University of Cluj-Napoca, bridging the gap between precision industrial engineering and academic innovation.</p>
-      <div class="skill-grid">
-        <div class="skill"><div class="t">Assembly Automation</div><div class="s">Precision Systems</div></div>
-        <div class="skill"><div class="t">Automation Engineering</div><div class="s">Process Design</div></div>
-        <div class="skill"><div class="t">Industrial Robotics</div><div class="s">Kinematics &amp; Control</div></div>
-        <div class="skill"><div class="t">Mechanical 3D Design</div><div class="s">CAD/CAM Optimization</div></div>
-        <div class="skill"><div class="t">GMP Standards</div><div class="s">Pharma Compliance</div></div>
       </div>
     </div>
   </div>
